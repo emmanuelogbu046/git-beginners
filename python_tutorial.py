@@ -1,4 +1,19 @@
-from datetime import datetime
+from datetime import datetime, date
+
+def calculate_age(birthdate: str) -> int:
+    """
+    Calculates the age based on the provided birthdate.
+
+    Args:
+        birthdate (str): The birthdate in 'YYYY-MM-DD' format.
+
+    Returns:
+        int: The calculated age.
+    """
+    birthdate_obj = datetime.strptime(birthdate, "%Y-%m-%d")
+    today = datetime.now()
+    age = today.year - birthdate_obj.year - ((today.month, today.day) < (birthdate_obj.month, birthdate_obj.day))
+    return age
 
 def get_current_time() -> datetime:
     """
@@ -120,3 +135,8 @@ print(shred_simple_json(eval(test_json), get_current_time()))
 
 print('---------------------------------------------------------')
 print(shred_nested_json(eval(test_json)))
+
+
+print('---------------------------------------------------------')
+
+print(calculate_age("1990-05-15"))  # Example birthdate
